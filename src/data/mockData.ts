@@ -1,0 +1,543 @@
+import type { KanbanCard, Conversation, Notification } from '../types';
+
+export const agents = ['Saymon Azevedo', 'Thawan Silva', 'Amanda Costa'];
+
+export const notifications: Notification[] = [
+  { id: '1', title: 'Nova conversa — 5511987654321', time: '2 min atrás', read: false },
+  { id: '2', title: 'Pagamento confirmado — Amanda Silva — R$ 430,00', time: '14 min atrás', read: false },
+  { id: '3', title: 'Transferência solicitada — Lucyana Gadelha', time: '1h atrás', read: true },
+];
+
+export const kanbanCards: KanbanCard[] = [
+  {
+    id: 'k1', customer: 'Carlos Mendonça', phone: '(11) 98765-4321', email: 'carlos.mendonca@email.com',
+    products: [{ name: 'Tinta Suvinil Acetinado 18L', qty: 2, unitPrice: 189.90 }, { name: 'Rolo de Lã 23cm', qty: 1, unitPrice: 28.90 }],
+    total: 408.70, stage: 'Pagamento Confirmado', priority: 'Alta', agent: 'Saymon Azevedo', hoursAgo: 1, notes: 'PIX confirmado. Entrega Rua das Flores 142, Moema.',
+  },
+  {
+    id: 'k2', customer: 'Amanda Silva', phone: '(11) 91234-5678', email: 'amanda.silva@email.com',
+    products: [{ name: 'Tinta Coral Premium Acetinado 18L', qty: 2, unitPrice: 219.90 }],
+    total: 439.80, stage: 'Entregue / Retirado', priority: 'Alta', agent: 'Amanda Costa', hoursAgo: 3, notes: 'Entregue. PIX Nubank confirmado.',
+  },
+  {
+    id: 'k3', customer: 'Lucyana Gadelha', phone: '(85) 99876-5432', email: 'lucyana.gadelha@email.com',
+    products: [{ name: 'Textura Grafiato 25kg', qty: 3, unitPrice: 134.90 }, { name: 'Massa Corrida PVA 25kg', qty: 2, unitPrice: 89.90 }],
+    total: 584.50, stage: 'Analisando', priority: 'Média', agent: 'Thawan Silva', hoursAgo: 5, notes: 'Dúvidas técnicas. Transferida para Thawan.',
+  },
+  {
+    id: 'k4', customer: 'Roberto Ferreira', phone: '(21) 98888-7777', email: 'roberto.ferreira@email.com',
+    products: [{ name: 'Tinta Epóxi 3,6L', qty: 2, unitPrice: 289.90 }, { name: 'Selador Acrílico 18L', qty: 1, unitPrice: 119.90 }],
+    total: 699.70, stage: 'Orçamento Enviado', priority: 'Alta', agent: 'Saymon Azevedo', hoursAgo: 8, notes: 'Orçamento enviado. Aguardando confirmação.',
+  },
+  {
+    id: 'k5', customer: 'Patrícia Nunes', phone: '(31) 97654-3210', email: 'patricia.nunes@email.com',
+    products: [{ name: 'Impermeabilizante 18L', qty: 2, unitPrice: 199.90 }, { name: 'Selador Acrílico 18L', qty: 1, unitPrice: 119.90 }],
+    total: 519.70, stage: 'Em Separação', priority: 'Média', agent: 'Amanda Costa', hoursAgo: 12, notes: 'PIX Santander confirmado. Separando pedido.',
+  },
+  {
+    id: 'k6', customer: 'Marcos Oliveira', phone: '(51) 96543-2109', email: 'marcos.oliveira@email.com',
+    products: [{ name: 'Tinta Coral Premium Acetinado 18L', qty: 4, unitPrice: 219.90 }, { name: 'Massa Corrida PVA 25kg', qty: 2, unitPrice: 89.90 }],
+    total: 1059.40, stage: 'Aguardando Pagamento', priority: 'Alta', agent: 'Thawan Silva', hoursAgo: 6, notes: 'Aguardando PIX. Entrega Av. Ipiranga 900.',
+  },
+  {
+    id: 'k7', customer: 'Fernanda Costa', phone: '(41) 95432-1098', email: 'fernanda.costa@email.com',
+    products: [{ name: 'Tinta Suvinil Fosco 18L', qty: 3, unitPrice: 189.90 }, { name: 'Verniz Copal 900ml', qty: 2, unitPrice: 67.90 }],
+    total: 705.50, stage: 'Entregue / Retirado', priority: 'Baixa', agent: 'Saymon Azevedo', hoursAgo: 48, notes: 'Entregue em 16/04. PIX C6.',
+  },
+  {
+    id: 'k8', customer: 'Diego Almeida', phone: '(71) 94321-0987', email: 'diego.almeida@email.com',
+    products: [{ name: 'Textura Grafiato 25kg', qty: 5, unitPrice: 134.90 }],
+    total: 674.50, stage: 'Interesse', priority: 'Baixa', agent: 'Amanda Costa', hoursAgo: 2, notes: 'Primeiro contato. Fachada 60m².',
+  },
+  {
+    id: 'k9', customer: 'Juliana Ramos', phone: '(61) 93210-9876', email: 'juliana.ramos@email.com',
+    products: [{ name: 'Massa Corrida PVA 25kg', qty: 4, unitPrice: 89.90 }, { name: 'Tinta Suvinil Fosco 18L', qty: 2, unitPrice: 189.90 }],
+    total: 739.40, stage: 'Analisando', priority: 'Média', agent: 'Thawan Silva', hoursAgo: 10, notes: 'Negociando desconto para reforma completa.',
+  },
+  {
+    id: 'k10', customer: 'Thiago Barbosa', phone: '(62) 92109-8765', email: 'thiago.barbosa@email.com',
+    products: [{ name: 'Impermeabilizante 18L', qty: 3, unitPrice: 199.90 }, { name: 'Verniz Copal 900ml', qty: 4, unitPrice: 67.90 }],
+    total: 871.30, stage: 'Pós-venda', priority: 'Baixa', agent: 'Amanda Costa', hoursAgo: 72, notes: 'Cliente satisfeito. Indicou 2 amigos.',
+  },
+  {
+    id: 'k11', customer: 'Camila Souza', phone: '(92) 91098-7654', email: 'camila.souza@email.com',
+    products: [{ name: 'Tinta Coral Premium Acetinado 18L', qty: 2, unitPrice: 219.90 }, { name: 'Massa Corrida PVA 25kg', qty: 3, unitPrice: 89.90 }],
+    total: 709.50, stage: 'Pagamento Confirmado', priority: 'Média', agent: 'Saymon Azevedo', hoursAgo: 14, notes: 'PIX Mercado Pago confirmado.',
+  },
+  {
+    id: 'k12', customer: 'André Lima', phone: '(83) 90987-6543', email: 'andre.lima@email.com',
+    products: [{ name: 'Selador Acrílico 18L', qty: 2, unitPrice: 119.90 }, { name: 'Tinta Epóxi 3,6L', qty: 1, unitPrice: 289.90 }],
+    total: 529.70, stage: 'Pagamento Confirmado', priority: 'Alta', agent: 'Thawan Silva', hoursAgo: 4, notes: 'PIX C6 confirmado.',
+  },
+  {
+    id: 'k13', customer: 'Beatriz Cardoso', phone: '(48) 99876-0001', email: 'beatriz.cardoso@email.com',
+    products: [{ name: 'Tinta Suvinil Fosco 18L', qty: 1, unitPrice: 189.90 }],
+    total: 189.90, stage: 'Em Separação', priority: 'Baixa', agent: 'Amanda Costa', hoursAgo: 36, notes: 'Quarto infantil. PIX Nubank.',
+  },
+  {
+    id: 'k14', customer: 'Rafael Moreira', phone: '(11) 98001-2233', email: 'rafael.moreira@email.com',
+    products: [{ name: 'Tinta Epóxi 3,6L', qty: 4, unitPrice: 289.90 }, { name: 'Selador Acrílico 18L', qty: 2, unitPrice: 119.90 }],
+    total: 1399.40, stage: 'Analisando', priority: 'Alta', agent: 'Saymon Azevedo', hoursAgo: 3, notes: 'Escritório comercial. Pedido grande.',
+  },
+  {
+    id: 'k15', customer: 'Gabriela Santos', phone: '(21) 97700-5544', email: 'gabriela.santos@email.com',
+    products: [{ name: 'Textura Grafiato 25kg', qty: 4, unitPrice: 134.90 }, { name: 'Impermeabilizante 18L', qty: 1, unitPrice: 199.90 }],
+    total: 739.50, stage: 'Orçamento Enviado', priority: 'Média', agent: 'Thawan Silva', hoursAgo: 9, notes: 'Área externa + muro.',
+  },
+  {
+    id: 'k16', customer: 'Leonardo Castro', phone: '(31) 96600-8877', email: 'leonardo.castro@email.com',
+    products: [{ name: 'Tinta Coral Premium Acetinado 18L', qty: 6, unitPrice: 219.90 }, { name: 'Massa Corrida PVA 25kg', qty: 4, unitPrice: 89.90 }],
+    total: 1679.00, stage: 'Interesse', priority: 'Alta', agent: 'Saymon Azevedo', hoursAgo: 1, notes: 'Reforma total 3 andares. Cliente VIP.',
+  },
+  {
+    id: 'k17', customer: 'Isabela Freitas', phone: '(85) 95500-3322', email: 'isabela.freitas@email.com',
+    products: [{ name: 'Tinta Epóxi 3,6L', qty: 2, unitPrice: 289.90 }, { name: 'Selador Acrílico 18L', qty: 1, unitPrice: 119.90 }],
+    total: 699.70, stage: 'Pagamento Confirmado', priority: 'Média', agent: 'Amanda Costa', hoursAgo: 6, notes: 'Cozinha + banheiro. PIX Santander.',
+  },
+];
+
+export const conversations: Conversation[] = [
+  // ── 1 Carlos Mendonça ───────────────────────────────────────────────────
+  {
+    id: 'c1', customer: 'Carlos Mendonça', phone: '(11) 98765-4321',
+    lastMessage: 'Comprovante enviado!', timestamp: 'agora', unread: 0,
+    status: 'Transferido', stage: 'Pagamento Confirmado',
+    products: ['Tinta Suvinil Acetinado 18L', 'Rolo de Lã 23cm', 'Bandeja Plástica'],
+    quoteTotal: 421.60, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Oi, boa tarde! Quero pintar minha sala, tem uns 30m²', timestamp: '14:10' },
+      { id: 'm2', type: 'ai', content: 'Boa tarde, Carlos! 😊 Que ótimo projeto! Para uma sala de 30m² recomendo em média 2 latas de 18L (considerando 2 demãos). Você prefere acabamento fosco, acetinado ou semibrilho?', timestamp: '14:10', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Acetinado, cor bege', timestamp: '14:12' },
+      { id: 'm4', type: 'ai', content: 'Perfeito! Temos a Suvinil Acetinado Premium na cor Bege Colonial (ref. 847) por R$ 189,90/lata. Para 2 latas: R$ 379,80. Posso incluir um rolo e bandeja também? 🎨', timestamp: '14:13', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Pode incluir sim', timestamp: '14:15' },
+      { id: 'm6', type: 'ai', content: 'Ótimo! Rolo de lã 23cm (R$ 28,90) + bandeja plástica (R$ 12,90). Total: R$ 421,60 ✅\n\nAgora me conta: você prefere retirar na loja ou prefere entrega no seu endereço? 🚚', timestamp: '14:15', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Prefiro entrega, moro em Moema', timestamp: '14:17' },
+      { id: 'm8', type: 'ai', content: 'Perfeito! Fazemos entrega em toda São Paulo 😊 Para calcular o frete e confirmar o prazo, preciso do seu endereço completo:\n\n• Rua e número\n• Bairro\n• CEP\n• Complemento (se houver)', timestamp: '14:17', agentName: 'Maxine' },
+      { id: 'm9', type: 'customer', content: 'Rua das Flores, 142, apto 31, Moema, CEP 04048-060', timestamp: '14:19' },
+      { id: 'm10', type: 'ai', content: 'Anotado! 📍 Rua das Flores, 142 - Apto 31, Moema, CEP 04048-060.\n\nHorário de preferência para entrega?\n☐ Manhã (8h–12h)\n☐ Tarde (13h–18h)', timestamp: '14:20', agentName: 'Maxine' },
+      { id: 'm11', type: 'customer', content: 'Tarde por favor', timestamp: '14:21' },
+      { id: 'm12', type: 'ai', content: 'Perfeito! Entrega confirmada para amanhã 18/04 no período da tarde 🚚\n\n📋 *Resumo do pedido:*\n• 2x Suvinil Acetinado Bege Colonial 18L — R$ 379,80\n• 1x Rolo de lã 23cm — R$ 28,90\n• 1x Bandeja plástica — R$ 12,90\n• Frete Moema — R$ 15,00\n\n💰 *Total: R$ 436,60*\n\nPagamento via PIX:\nChave: *oficina@tintas.com.br*\nFavorecido: Oficina das Tintas LTDA', timestamp: '14:22', agentName: 'Maxine' },
+      { id: 'm13', type: 'customer', content: 'Vou pagar agora pelo Itaú', timestamp: '14:23' },
+      { id: 'm14', type: 'ai', content: 'Pode ir! Assim que confirmar, me envie o comprovante aqui no chat 📱', timestamp: '14:23', agentName: 'Maxine' },
+      { id: 'm15', type: 'image', content: 'Comprovante de pagamento PIX', timestamp: '14:26', bank: 'Itaú', imageAmount: 'R$ 436,60' },
+      { id: 'm16', type: 'customer', content: 'Comprovante enviado!', timestamp: '14:26' },
+      { id: 'm17', type: 'system', content: 'Transferido para Saymon • 14:27', timestamp: '14:27' },
+      { id: 'm18', type: 'agent', content: 'Carlos, pagamento confirmado! ✅ Seu pedido já está sendo separado. Entrega amanhã 18/04 no período da tarde. Qualquer dúvida estou aqui!', timestamp: '14:28', agentName: 'Saymon' },
+    ],
+  },
+
+  // ── 2 Amanda Silva ──────────────────────────────────────────────────────
+  {
+    id: 'c2', customer: 'Amanda Silva', phone: '(11) 91234-5678',
+    lastMessage: 'Obrigada, aguardo a entrega!', timestamp: '14 min', unread: 0,
+    status: 'Encerrado', stage: 'Entregue / Retirado',
+    products: ['Tinta Coral Premium Acetinado 18L'],
+    quoteTotal: 439.80, since: '15/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Boa tarde! Preciso pintar 2 quartos, uns 25m² cada', timestamp: '09:10' },
+      { id: 'm2', type: 'ai', content: 'Olá, Amanda! 😊 Para 50m² no total, recomendo 2 latas de 18L (com folga para 2 demãos). Qual acabamento prefere?', timestamp: '09:10', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Fosco, cor branco gelo', timestamp: '09:12' },
+      { id: 'm4', type: 'ai', content: 'Ótima escolha! A Coral Premium Acetinado Branco Gelo está por R$ 219,90/lata. 2 latas = R$ 439,80 🎨\n\nEntrega ou retirada na loja?', timestamp: '09:13', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Entrega, moro na Vila Madalena', timestamp: '09:14' },
+      { id: 'm6', type: 'ai', content: 'Entregamos sim! Me passe o endereço completo, por favor:\n• Rua e número\n• CEP\n• Complemento', timestamp: '09:14', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Rua Aspicuelta, 220, casa 2, Vila Madalena, CEP 05433-010', timestamp: '09:16' },
+      { id: 'm8', type: 'ai', content: '📍 Endereço anotado! Tem preferência de horário? Manhã (8h–12h) ou tarde (13h–18h)?', timestamp: '09:17', agentName: 'Maxine' },
+      { id: 'm9', type: 'customer', content: 'Manhã, por favor', timestamp: '09:18' },
+      { id: 'm10', type: 'ai', content: '📋 *Pedido confirmado:*\n• 2x Coral Premium Branco Gelo 18L — R$ 439,80\n• Frete Vila Madalena — R$ 12,00\n\n💰 *Total: R$ 451,80*\n\nPIX para pagamento:\nChave: *oficina@tintas.com.br*\nFavorecido: Oficina das Tintas LTDA\n\nApós pagar, envie o comprovante aqui 😊', timestamp: '09:19', agentName: 'Maxine' },
+      { id: 'm11', type: 'customer', content: 'Paguei pelo Nubank agora!', timestamp: '09:28' },
+      { id: 'm12', type: 'image', content: 'Comprovante de pagamento PIX', timestamp: '09:28', bank: 'Nubank', imageAmount: 'R$ 451,80' },
+      { id: 'm13', type: 'system', content: 'Pagamento confirmado automaticamente • 09:30', timestamp: '09:30' },
+      { id: 'm14', type: 'agent', content: 'Amanda, pagamento recebido! ✅ Seu pedido está sendo separado. Entrega amanhã no período da manhã!', timestamp: '09:31', agentName: 'Saymon' },
+      { id: 'm15', type: 'customer', content: 'Obrigada, aguardo a entrega!', timestamp: '09:33' },
+    ],
+  },
+
+  // ── 3 Lucyana Gadelha ───────────────────────────────────────────────────
+  {
+    id: 'c3', customer: 'Lucyana Gadelha', phone: '(85) 99876-5432',
+    lastMessage: 'Pode me chamar quando tiver um técnico disponível?', timestamp: '1h', unread: 1,
+    status: 'Transferido', stage: 'Analisando',
+    products: ['Textura Grafiato 25kg', 'Massa Corrida PVA 25kg'],
+    quoteTotal: 584.50, since: '16/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Oi! Quero aplicar textura grafiato na minha fachada', timestamp: '11:00' },
+      { id: 'm2', type: 'ai', content: 'Olá, Lucyana! 🏠 Ótima escolha! O Grafiato dá um acabamento moderno e durável. Qual a metragem da fachada?', timestamp: '11:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Aproximadamente 60m²', timestamp: '11:02' },
+      { id: 'm4', type: 'ai', content: 'Para 60m² você vai precisar de 3 a 4 sacos de Grafiato 25kg (R$ 134,90 cada). Recomendo também 2 sacos de Massa Corrida PVA para preparo da superfície (R$ 89,90 cada).\n\n💰 Estimativa: R$ 584,50\n\nVai precisar de entrega?', timestamp: '11:03', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Sim, moro em Fortaleza CE', timestamp: '11:05' },
+      { id: 'm6', type: 'ai', content: 'Entregamos em todo o Brasil! 🚚 Para calcular o frete, preciso do seu CEP e endereço completo.', timestamp: '11:05', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Rua Silva Jataí, 890, Aldeota, Fortaleza CE, CEP 60110-290', timestamp: '11:07' },
+      { id: 'm8', type: 'ai', content: '📍 Anotado! Entrega para Fortaleza CE via transportadora, prazo de 3 a 5 dias úteis. Frete estimado: R$ 85,00.\n\nTinha mais uma dúvida: a superfície da fachada já foi tratada antes? Tem pintura antiga ou infiltração?', timestamp: '11:08', agentName: 'Maxine' },
+      { id: 'm9', type: 'customer', content: 'Tem infiltração em dois pontos, o que faço antes de aplicar?', timestamp: '11:15' },
+      { id: 'm10', type: 'ai', content: 'Boa pergunta! Para infiltração é essencial tratar com impermeabilizante antes do grafiato. Temos o Impermeabilizante 18L por R$ 199,90. Mas para uma orientação mais técnica e precisa, vou transferir você para um de nossos especialistas, tudo bem? 🔧', timestamp: '11:16', agentName: 'Maxine' },
+      { id: 'm11', type: 'customer', content: 'Tudo bem. Pode me chamar quando tiver um técnico disponível?', timestamp: '11:20' },
+      { id: 'm12', type: 'system', content: 'Transferido para Thawan Silva • 11:22', timestamp: '11:22' },
+    ],
+  },
+
+  // ── 4 Roberto Ferreira ──────────────────────────────────────────────────
+  {
+    id: 'c4', customer: 'Roberto Ferreira', phone: '(21) 98888-7777',
+    lastMessage: 'Vou pensar e te aviso', timestamp: '2h', unread: 0,
+    status: 'IA Ativa', stage: 'Orçamento Enviado',
+    products: ['Tinta Epóxi 3,6L', 'Selador Acrílico 18L'],
+    quoteTotal: 699.70, since: '16/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Boa tarde! Preciso pintar o piso da garagem, é epóxi mesmo?', timestamp: '10:00' },
+      { id: 'm2', type: 'ai', content: 'Boa tarde, Roberto! 🔧 Sim, a Tinta Epóxi é a ideal para piso de garagem — alta resistência à abrasão, óleo e umidade. Qual a metragem do piso?', timestamp: '10:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'São 18m²', timestamp: '10:02' },
+      { id: 'm4', type: 'ai', content: 'Para 18m² com 2 demãos, recomendo 2 latas de Epóxi 3,6L (R$ 289,90 cada). Importante: antes de aplicar o epóxi, o piso precisa de uma demão de Selador Acrílico 18L (R$ 119,90). Isso garante melhor aderência! 💪', timestamp: '10:03', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Quanto fica tudo?', timestamp: '10:05' },
+      { id: 'm6', type: 'ai', content: '📋 *Orçamento:*\n• 2x Epóxi 3,6L — R$ 579,80\n• 1x Selador Acrílico 18L — R$ 119,90\n\n💰 *Subtotal: R$ 699,70*\n\nEntrega ou retirada?', timestamp: '10:06', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Quero entrega no Rio de Janeiro', timestamp: '10:08' },
+      { id: 'm8', type: 'ai', content: 'Entregamos no RJ! 🚚 Me passa o endereço completo para calcular o frete.', timestamp: '10:08', agentName: 'Maxine' },
+      { id: 'm9', type: 'customer', content: 'Rua Voluntários da Pátria, 500, Botafogo, Rio de Janeiro, CEP 22270-010', timestamp: '10:10' },
+      { id: 'm10', type: 'ai', content: '📍 Botafogo, RJ anotado! Frete via transportadora: R$ 65,00, prazo 2 a 3 dias úteis.\n\n💰 *Total com frete: R$ 764,70*\n\nForma de pagamento: PIX, boleto ou cartão. Posso fechar?', timestamp: '10:12', agentName: 'Maxine' },
+      { id: 'm11', type: 'customer', content: 'Vou pensar e te aviso', timestamp: '10:15' },
+    ],
+  },
+
+  // ── 5 Patrícia Nunes ────────────────────────────────────────────────────
+  {
+    id: 'c5', customer: 'Patrícia Nunes', phone: '(31) 97654-3210',
+    lastMessage: 'Perfeito, obrigada!', timestamp: '3h', unread: 0,
+    status: 'Aberta', stage: 'Em Separação',
+    products: ['Impermeabilizante 18L', 'Selador Acrílico 18L'],
+    quoteTotal: 519.70, since: '16/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Olá! Tenho goteira na laje, qual produto indica?', timestamp: '08:30' },
+      { id: 'm2', type: 'ai', content: 'Olá, Patrícia! Para laje com goteira o ideal é o Impermeabilizante 18L — ele penetra na estrutura e veda totalmente. Qual a área da laje?', timestamp: '08:30', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'A laje tem 40m², mas vou tratar só a área com problema, uns 15m²', timestamp: '08:33' },
+      { id: 'm4', type: 'ai', content: 'Para 15m² com 2 demãos, 1 lata de Impermeabilizante 18L (R$ 199,90) é suficiente com sobra. Recomendo também o Selador Acrílico 18L (R$ 119,90) para aplicar antes — melhora muito o resultado! 🏗️', timestamp: '08:34', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Quero os dois então. Tem entrega em BH?', timestamp: '08:36' },
+      { id: 'm6', type: 'ai', content: 'Claro que sim! 😊 Me passa o endereço completo em BH para calcular o frete.', timestamp: '08:36', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Rua dos Otoni, 777, Santa Efigênia, Belo Horizonte MG, CEP 30150-270', timestamp: '08:39' },
+      { id: 'm8', type: 'ai', content: '📍 Santa Efigênia, BH! Frete: R$ 45,00, prazo 1 a 2 dias úteis.\n\n📋 *Total:*\n• 1x Impermeabilizante 18L — R$ 199,90\n• 1x Selador Acrílico 18L — R$ 119,90\n• Frete BH — R$ 45,00\n\n💰 *R$ 364,80*\n\nPIX: oficina@tintas.com.br\nFavorecido: Oficina das Tintas LTDA', timestamp: '08:40', agentName: 'Maxine' },
+      { id: 'm9', type: 'customer', content: 'Paguei no Santander agora!', timestamp: '08:51' },
+      { id: 'm10', type: 'image', content: 'Comprovante de pagamento PIX', timestamp: '08:51', bank: 'Santander', imageAmount: 'R$ 364,80' },
+      { id: 'm11', type: 'system', content: 'Pagamento confirmado • 08:53', timestamp: '08:53' },
+      { id: 'm12', type: 'agent', content: 'Patrícia, recebemos! ✅ Separando seu pedido agora. Entrega em 1 a 2 dias úteis.', timestamp: '08:55', agentName: 'Amanda' },
+      { id: 'm13', type: 'customer', content: 'Perfeito, obrigada!', timestamp: '08:57' },
+    ],
+  },
+
+  // ── 6 Marcos Oliveira ───────────────────────────────────────────────────
+  {
+    id: 'c6', customer: 'Marcos Oliveira', phone: '(51) 96543-2109',
+    lastMessage: 'Quando vence o boleto?', timestamp: '4h', unread: 2,
+    status: 'Aberta', stage: 'Aguardando Pagamento',
+    products: ['Tinta Coral Premium Acetinado 18L', 'Massa Corrida PVA 25kg'],
+    quoteTotal: 1059.40, since: '16/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Preciso pintar um apartamento inteiro, 3 quartos e sala', timestamp: '09:00' },
+      { id: 'm2', type: 'ai', content: 'Olá, Marcos! 🏢 Para um apartamento com 3 quartos e sala, me diz o m² aproximado de cada ambiente para calcular a quantidade ideal de tinta!', timestamp: '09:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Cada quarto tem 12m², a sala tem 25m². Total uns 61m²', timestamp: '09:03' },
+      { id: 'm4', type: 'ai', content: 'Para 61m² (2 demãos): 4 latas de 18L. Recomendo a Coral Premium Acetinado para paredes e 2 sacos de Massa Corrida PVA 25kg para preparação.\n\n📋 *Orçamento:*\n• 4x Coral Premium Acetinado 18L — R$ 879,60\n• 2x Massa Corrida PVA 25kg — R$ 179,80\n\n💰 *R$ 1.059,40*', timestamp: '09:05', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Quero entrega em Porto Alegre', timestamp: '09:07' },
+      { id: 'm6', type: 'ai', content: '🚚 Entregamos em POA! Qual o endereço completo?', timestamp: '09:07', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Av. Ipiranga, 900, apto 52, Azenha, Porto Alegre RS, CEP 90160-091', timestamp: '09:10' },
+      { id: 'm8', type: 'ai', content: '📍 Azenha, POA! Frete: R$ 75,00, prazo 2 a 3 dias úteis.\n\n💰 *Total com frete: R$ 1.134,40*\n\nAceitamos PIX à vista ou boleto 3x sem juros. Prefere qual?', timestamp: '09:12', agentName: 'Maxine' },
+      { id: 'm9', type: 'customer', content: 'Prefiro boleto 3x', timestamp: '09:14' },
+      { id: 'm10', type: 'system', content: 'Transferido para Thawan Silva • 09:15', timestamp: '09:15' },
+      { id: 'm11', type: 'agent', content: 'Marcos, vou gerar o boleto 3x (R$ 378,13/parcela) e te enviar por email. Qual e-mail posso usar?', timestamp: '09:20', agentName: 'Thawan' },
+      { id: 'm12', type: 'customer', content: 'marcos.oliveira@email.com', timestamp: '09:22' },
+      { id: 'm13', type: 'agent', content: 'Boleto enviado pro seu e-mail! Vence em 5 dias úteis 📧', timestamp: '09:25', agentName: 'Thawan' },
+      { id: 'm14', type: 'customer', content: 'Quando vence o boleto?', timestamp: '13:40' },
+    ],
+  },
+
+  // ── 7 Fernanda Costa ────────────────────────────────────────────────────
+  {
+    id: 'c7', customer: 'Fernanda Costa', phone: '(41) 95432-1098',
+    lastMessage: 'Ótimo! Muito obrigada 😊', timestamp: '1 dia', unread: 0,
+    status: 'Encerrado', stage: 'Entregue / Retirado',
+    products: ['Tinta Suvinil Fosco 18L', 'Verniz Copal 900ml'],
+    quoteTotal: 705.50, since: '15/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Bom dia! Quero envernizar as portas de madeira da minha casa', timestamp: '08:00' },
+      { id: 'm2', type: 'ai', content: 'Bom dia, Fernanda! 🌟 O Verniz Copal 900ml é perfeito para madeira — acabamento brilhante e proteção durável. Quantas portas são?', timestamp: '08:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'São 8 portas, madeira maciça', timestamp: '08:02' },
+      { id: 'm4', type: 'ai', content: 'Para 8 portas com 2 demãos, recomendo 2 frascos de Verniz Copal 900ml (R$ 67,90 cada). Também tem interesse em tinta para as paredes? 🎨', timestamp: '08:03', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Sim! Quero pintar a sala também, uns 28m²', timestamp: '08:05' },
+      { id: 'm6', type: 'ai', content: 'Para 28m² com 2 demãos: 2 latas de Suvinil Fosco 18L (R$ 189,90 cada). Total estimado:\n\n• 2x Verniz Copal 900ml — R$ 135,80\n• 2x Suvinil Fosco 18L — R$ 379,80\n\n💰 *R$ 515,60*\n\nEntrega ou retirada?', timestamp: '08:07', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Entrega em Curitiba', timestamp: '08:09' },
+      { id: 'm8', type: 'ai', content: '🚚 Entregamos em Curitiba! Endereço completo, por favor.', timestamp: '08:09', agentName: 'Maxine' },
+      { id: 'm9', type: 'customer', content: 'Rua Visconde do Rio Branco, 1400, Centro, Curitiba PR, CEP 80410-001', timestamp: '08:11' },
+      { id: 'm10', type: 'ai', content: '📍 Centro de Curitiba! Frete: R$ 55,00.\n\n💰 *Total: R$ 570,60*\n\nPIX: oficina@tintas.com.br', timestamp: '08:13', agentName: 'Maxine' },
+      { id: 'm11', type: 'customer', content: 'Paguei no C6 Bank!', timestamp: '08:22' },
+      { id: 'm12', type: 'image', content: 'Comprovante de pagamento PIX', timestamp: '08:22', bank: 'C6 Bank', imageAmount: 'R$ 570,60' },
+      { id: 'm13', type: 'system', content: 'Pagamento confirmado • 08:24', timestamp: '08:24' },
+      { id: 'm14', type: 'agent', content: 'Fernanda, recebemos! ✅ Pedido entregue ontem, tudo certo?', timestamp: '10:00', agentName: 'Saymon' },
+      { id: 'm15', type: 'customer', content: 'Ótimo! Muito obrigada 😊', timestamp: '10:05' },
+    ],
+  },
+
+  // ── 8 Diego Almeida ─────────────────────────────────────────────────────
+  {
+    id: 'c8', customer: 'Diego Almeida', phone: '(71) 94321-0987',
+    lastMessage: 'Tem desconto à vista?', timestamp: '30min', unread: 3,
+    status: 'IA Ativa', stage: 'Interesse',
+    products: ['Textura Grafiato 25kg'],
+    quoteTotal: 674.50, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Boa tarde! Preciso pintar a fachada da minha casa', timestamp: '13:30' },
+      { id: 'm2', type: 'ai', content: 'Boa tarde, Diego! 🏡 Temos ótimas opções para fachadas. Qual estilo prefere: liso, texturado ou grafiato?', timestamp: '13:30', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Grafiato, quero algo moderno', timestamp: '13:32' },
+      { id: 'm4', type: 'ai', content: 'Excelente escolha! 😍 O Grafiato dá um acabamento sofisticado e é muito durável. Qual a metragem aproximada da fachada?', timestamp: '13:33', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Umas 55m²', timestamp: '13:35' },
+      { id: 'm6', type: 'ai', content: 'Para 55m² precisará de 3 sacos de Grafiato 25kg (rende ~18m²/saco). Valor: 3 x R$ 134,90 = R$ 404,70.\n\nVai precisar de entrega?', timestamp: '13:36', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Sim, moro em Salvador BA', timestamp: '13:38' },
+      { id: 'm8', type: 'ai', content: '🚚 Entregamos em Salvador! Me passa o endereço completo com CEP.', timestamp: '13:38', agentName: 'Maxine' },
+      { id: 'm9', type: 'customer', content: 'Rua da Paciência, 300, Rio Vermelho, Salvador BA, CEP 41940-360', timestamp: '13:41' },
+      { id: 'm10', type: 'ai', content: '📍 Rio Vermelho, Salvador! Frete via transportadora: R$ 95,00, prazo 3 a 5 dias úteis.\n\n💰 *Total: R$ 499,70*', timestamp: '13:42', agentName: 'Maxine' },
+      { id: 'm11', type: 'customer', content: 'Tem desconto à vista?', timestamp: '13:58' },
+    ],
+  },
+
+  // ── 9 Juliana Ramos ─────────────────────────────────────────────────────
+  {
+    id: 'c9', customer: 'Juliana Ramos', phone: '(61) 93210-9876',
+    lastMessage: 'Fechado! Vou pagar agora', timestamp: '45min', unread: 1,
+    status: 'IA Ativa', stage: 'Analisando',
+    products: ['Massa Corrida PVA 25kg', 'Tinta Suvinil Fosco 18L'],
+    quoteTotal: 739.40, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Olá! Vou reformar um apartamento inteiro em Brasília', timestamp: '12:00' },
+      { id: 'm2', type: 'ai', content: 'Olá, Juliana! 🏢 Que projeto completo! Quantos cômodos e qual a metragem estimada?', timestamp: '12:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'São 4 quartos de 12m², 2 banheiros e sala de 22m². Total uns 90m²', timestamp: '12:03' },
+      { id: 'm4', type: 'ai', content: 'Para 90m² com 2 demãos recomendo:\n• 4x Massa Corrida PVA 25kg — preparo das paredes\n• 4x Suvinil Fosco 18L — acabamento\n\n💰 *Orçamento: R$ 1.119,20*\n\nEntrega em Brasília?', timestamp: '12:05', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Sim! Rua 3 Norte, Bloco B, Apto 301, Asa Norte, Brasília DF, CEP 70733-520', timestamp: '12:07' },
+      { id: 'm6', type: 'ai', content: '📍 Asa Norte, Brasília! Frete: R$ 90,00.\n\n💰 *Total: R$ 1.209,20*\n\nTem desconto para pedido acima de R$ 1.000: 5% de desconto!\n\n💰 *Total com desconto: R$ 1.148,74*', timestamp: '12:09', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Esse desconto só é 5%? Tem como dar mais?', timestamp: '12:15' },
+      { id: 'm8', type: 'ai', content: 'Entendo, Juliana! O desconto padrão é 5%, mas vou consultar nosso time para ver se conseguimos algo especial para você. Um momento! 🙏', timestamp: '12:16', agentName: 'Maxine' },
+      { id: 'm9', type: 'system', content: 'Consultando equipe de vendas...', timestamp: '12:16' },
+      { id: 'm10', type: 'agent', content: 'Juliana, consegui 8% de desconto para você! 🎉 Total final: R$ 1.112,84. Fechamos?', timestamp: '12:22', agentName: 'Thawan' },
+      { id: 'm11', type: 'customer', content: 'Fechado! Vou pagar agora', timestamp: '12:45' },
+    ],
+  },
+
+  // ── 10 Thiago Barbosa ───────────────────────────────────────────────────
+  {
+    id: 'c10', customer: 'Thiago Barbosa', phone: '(62) 92109-8765',
+    lastMessage: 'Vou recomendar pra todos!', timestamp: '1 dia', unread: 0,
+    status: 'Encerrado', stage: 'Pós-venda',
+    products: ['Impermeabilizante 18L', 'Verniz Copal 900ml'],
+    quoteTotal: 871.30, since: '14/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Oi, já aplicou o impermeabilizante há 3 dias. Ficou incrível!', timestamp: '10:00' },
+      { id: 'm2', type: 'agent', content: 'Que ótimo, Thiago! 😊 Ficou bem vedado?', timestamp: '10:05', agentName: 'Amanda' },
+      { id: 'm3', type: 'customer', content: 'Sim! Não entrou mais nenhuma gota sequer. O produto é excelente', timestamp: '10:10' },
+      { id: 'm4', type: 'agent', content: 'Que satisfação ouvir isso! 🙏 Qualquer coisa estamos à disposição.', timestamp: '10:12', agentName: 'Amanda' },
+      { id: 'm5', type: 'customer', content: 'Vou recomendar pra todos!', timestamp: '10:15' },
+    ],
+  },
+
+  // ── 11 Camila Souza ─────────────────────────────────────────────────────
+  {
+    id: 'c11', customer: 'Camila Souza', phone: '(92) 91098-7654',
+    lastMessage: 'Obrigada, aguardando entrega!', timestamp: '2h', unread: 0,
+    status: 'Aberta', stage: 'Pagamento Confirmado',
+    products: ['Tinta Coral Premium Acetinado 18L', 'Massa Corrida PVA 25kg'],
+    quoteTotal: 709.50, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Olá! Quero pintar sala e um quarto', timestamp: '11:00' },
+      { id: 'm2', type: 'ai', content: 'Olá, Camila! 😊 Qual a metragem dos dois ambientes?', timestamp: '11:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Sala 28m² e quarto 14m², total 42m²', timestamp: '11:02' },
+      { id: 'm4', type: 'ai', content: 'Para 42m² com 2 demãos: 2 latas de Coral Premium 18L + 2 sacos de Massa Corrida PVA para preparo.\n\n• 2x Coral Premium Acetinado — R$ 439,80\n• 2x Massa Corrida PVA 25kg — R$ 179,80\n\n💰 *R$ 619,60*\n\nEntrega?', timestamp: '11:04', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Sim, em Manaus AM. Rua Ramos Ferreira, 700, Centro, Manaus AM, CEP 69010-120', timestamp: '11:06' },
+      { id: 'm6', type: 'ai', content: '📍 Centro de Manaus! Frete: R$ 120,00, prazo 5 a 7 dias úteis.\n\n💰 *Total: R$ 739,60*\n\nPIX: oficina@tintas.com.br', timestamp: '11:08', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Paguei pelo Mercado Pago!', timestamp: '11:18' },
+      { id: 'm8', type: 'image', content: 'Comprovante de pagamento PIX', timestamp: '11:18', bank: 'Mercado Pago', imageAmount: 'R$ 739,60' },
+      { id: 'm9', type: 'system', content: 'Pagamento confirmado • 11:20', timestamp: '11:20' },
+      { id: 'm10', type: 'agent', content: 'Camila, recebemos! ✅ Pedido confirmado. Entrega de 5 a 7 dias úteis para Manaus!', timestamp: '11:22', agentName: 'Saymon' },
+      { id: 'm11', type: 'customer', content: 'Obrigada, aguardando entrega!', timestamp: '11:24' },
+    ],
+  },
+
+  // ── 12 André Lima ───────────────────────────────────────────────────────
+  {
+    id: 'c12', customer: 'André Lima', phone: '(83) 90987-6543',
+    lastMessage: 'Boa, fechado!', timestamp: '4h', unread: 0,
+    status: 'Aberta', stage: 'Pagamento Confirmado',
+    products: ['Selador Acrílico 18L', 'Tinta Epóxi 3,6L'],
+    quoteTotal: 529.70, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Quero pintar garagem com epóxi, 12m²', timestamp: '08:00' },
+      { id: 'm2', type: 'ai', content: 'Perfeito André! Para 12m²: 1 lata de Epóxi 3,6L (R$ 289,90) + 1 Selador Acrílico (R$ 119,90). Total: R$ 409,80. Entrega?', timestamp: '08:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Sim, João Pessoa PB. Av. Epitácio Pessoa, 1800, Tambaú, CEP 58039-000', timestamp: '08:03' },
+      { id: 'm4', type: 'ai', content: '📍 Tambaú, JP! Frete R$ 65,00. Total: R$ 474,80. PIX: oficina@tintas.com.br', timestamp: '08:05', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Paguei no C6!', timestamp: '08:14' },
+      { id: 'm6', type: 'image', content: 'Comprovante de pagamento PIX', timestamp: '08:14', bank: 'C6 Bank', imageAmount: 'R$ 474,80' },
+      { id: 'm7', type: 'system', content: 'Pagamento confirmado • 08:15', timestamp: '08:15' },
+      { id: 'm8', type: 'agent', content: 'André, confirmado! 🎉 Pedido separado, entrega em 2 dias úteis.', timestamp: '08:18', agentName: 'Thawan' },
+      { id: 'm9', type: 'customer', content: 'Boa, fechado!', timestamp: '08:20' },
+    ],
+  },
+
+  // ── 13 Beatriz Cardoso ──────────────────────────────────────────────────
+  {
+    id: 'c13', customer: 'Beatriz Cardoso', phone: '(48) 99876-0001',
+    lastMessage: 'Que fofo! Obrigada 💕', timestamp: '1 dia', unread: 0,
+    status: 'Encerrado', stage: 'Em Separação',
+    products: ['Tinta Suvinil Fosco 18L'],
+    quoteTotal: 189.90, since: '16/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Oi! Quero pintar o quarto da minha filha de rosa', timestamp: '15:00' },
+      { id: 'm2', type: 'ai', content: 'Que charme! 🌸 O Suvinil Fosco tem a cor Rosa Quartzo (ref. 321) lindíssima! Qual a metragem do quarto?', timestamp: '15:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: '10m², é pequenininho', timestamp: '15:02' },
+      { id: 'm4', type: 'ai', content: '1 lata de 18L é mais do que suficiente para 10m² com 2 demãos e sobra! R$ 189,90. Entrega ou retirada?', timestamp: '15:03', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Entrega em Florianópolis SC. Rua Felipe Schmidt, 90, Centro, Florianópolis, CEP 88010-000', timestamp: '15:05' },
+      { id: 'm6', type: 'ai', content: '📍 Centro de Floripa! Frete: R$ 35,00.\n\n💰 *Total: R$ 224,90*\n\nPIX: oficina@tintas.com.br', timestamp: '15:07', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Paguei Nubank!', timestamp: '15:15' },
+      { id: 'm8', type: 'image', content: 'Comprovante de pagamento PIX', timestamp: '15:15', bank: 'Nubank', imageAmount: 'R$ 224,90' },
+      { id: 'm9', type: 'system', content: 'Pagamento confirmado • 15:17', timestamp: '15:17' },
+      { id: 'm10', type: 'agent', content: 'Beatriz, confirmado! O quartinho da sua filha vai ficar lindo! 🌸', timestamp: '15:20', agentName: 'Amanda' },
+      { id: 'm11', type: 'customer', content: 'Que fofo! Obrigada 💕', timestamp: '15:22' },
+    ],
+  },
+
+  // ── 14 Rafael Moreira ───────────────────────────────────────────────────
+  {
+    id: 'c14', customer: 'Rafael Moreira', phone: '(11) 98001-2233',
+    lastMessage: 'Perfeito, aguardo o orçamento formal', timestamp: '3h', unread: 0,
+    status: 'Transferido', stage: 'Analisando',
+    products: ['Tinta Epóxi 3,6L', 'Selador Acrílico 18L'],
+    quoteTotal: 1399.40, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Bom dia! Tenho um escritório comercial para pintar, piso epóxi em toda a área', timestamp: '09:00' },
+      { id: 'm2', type: 'ai', content: 'Bom dia, Rafael! 🏢 Para escritório comercial o epóxi é ideal. Qual a metragem total do piso?', timestamp: '09:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'São 72m² de piso', timestamp: '09:02' },
+      { id: 'm4', type: 'ai', content: 'Para 72m² com 2 demãos: 4 latas de Epóxi 3,6L + 2 Selador Acrílico 18L.\n\n💰 *R$ 1.399,40*\n\nEntrega?', timestamp: '09:03', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Sim, São Paulo SP. Av. Paulista, 1374, Bela Vista, SP, CEP 01310-100', timestamp: '09:05' },
+      { id: 'm6', type: 'ai', content: '📍 Av. Paulista! Frete grátis para pedidos acima de R$ 1.000 em SP capital 🎉\n\n💰 *Total: R$ 1.399,40 (frete grátis!)*\n\nPor ser um pedido corporativo, vou transferir para nosso consultor de vendas para emitir nota fiscal e orçamento formal.', timestamp: '09:07', agentName: 'Maxine' },
+      { id: 'm7', type: 'system', content: 'Transferido para Saymon Azevedo • 09:08', timestamp: '09:08' },
+      { id: 'm8', type: 'agent', content: 'Rafael, bom dia! Saymon aqui. Vou preparar o orçamento formal com NF para sua empresa. CNPJ para faturamento?', timestamp: '09:15', agentName: 'Saymon' },
+      { id: 'm9', type: 'customer', content: '12.345.678/0001-90 — Moreira Soluções LTDA', timestamp: '09:20' },
+      { id: 'm10', type: 'agent', content: 'Perfeito! Orçamento formal enviado em até 2h no seu e-mail.', timestamp: '09:22', agentName: 'Saymon' },
+      { id: 'm11', type: 'customer', content: 'Perfeito, aguardo o orçamento formal', timestamp: '09:25' },
+    ],
+  },
+
+  // ── 15 Gabriela Santos ──────────────────────────────────────────────────
+  {
+    id: 'c15', customer: 'Gabriela Santos', phone: '(21) 97700-5544',
+    lastMessage: 'Me manda o PIX então', timestamp: '1h', unread: 2,
+    status: 'IA Ativa', stage: 'Orçamento Enviado',
+    products: ['Textura Grafiato 25kg', 'Impermeabilizante 18L'],
+    quoteTotal: 739.50, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Oi! Preciso pintar a área externa e o muro da casa', timestamp: '12:30' },
+      { id: 'm2', type: 'ai', content: 'Olá, Gabriela! ☀️ Para área externa recomendo tinta ou textura com resistência a intempéries. O muro tem metragem grande?', timestamp: '12:30', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Muro tem 40m² e a área externa mais 30m²', timestamp: '12:32' },
+      { id: 'm4', type: 'ai', content: 'Para o muro: 2 sacos de Grafiato 25kg (R$ 134,90 cada). Para área externa com umidade: 1 Impermeabilizante 18L (R$ 199,90) + 2 sacos de Grafiato.\n\n💰 *Total: R$ 739,50*\n\nEntrega?', timestamp: '12:34', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Sim, Rio de Janeiro. Rua Figueiredo Magalhães, 400, Copacabana, CEP 22031-011', timestamp: '12:36' },
+      { id: 'm6', type: 'ai', content: '📍 Copacabana, RJ! Frete: R$ 60,00, prazo 2 dias úteis.\n\n💰 *Total: R$ 799,50*', timestamp: '12:37', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Ok. Me manda o PIX então', timestamp: '13:28' },
+    ],
+  },
+
+  // ── 16 Leonardo Castro ──────────────────────────────────────────────────
+  {
+    id: 'c16', customer: 'Leonardo Castro', phone: '(31) 96600-8877',
+    lastMessage: 'Certo, pode passar o contato do gerente', timestamp: '1h', unread: 1,
+    status: 'Transferido', stage: 'Interesse',
+    products: ['Tinta Coral Premium Acetinado 18L', 'Massa Corrida PVA 25kg'],
+    quoteTotal: 1679.00, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Oi, tenho um prédio de 3 andares para reformar completamente', timestamp: '13:00' },
+      { id: 'm2', type: 'ai', content: 'Olá, Leonardo! 🏗️ Que projeto grande! Me conta mais: quantos apartamentos por andar e qual a metragem estimada de paredes?', timestamp: '13:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: '2 aptos por andar, total 6 unidades, cada uma com uns 60m² de parede', timestamp: '13:03' },
+      { id: 'm4', type: 'ai', content: 'Para 360m² totais com 2 demãos: 20 latas de 18L + 10 sacos de Massa Corrida.\n\n💰 *Estimativa: R$ 5.297,00*\n\nEsse volume tem desconto especial de 15%. Entrega onde?', timestamp: '13:05', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Belo Horizonte, Savassi. CEP 30130-000', timestamp: '13:07' },
+      { id: 'm6', type: 'ai', content: '📍 Savassi, BH! Para pedidos acima de R$ 2.000 em BH o frete é grátis! 🎉\n\n💰 *Total com 15% desc: R$ 4.502,45 (frete grátis)*\n\nPara um pedido desse porte vou conectar você com nosso gerente de contas para condições especiais.', timestamp: '13:09', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Certo, pode passar o contato do gerente', timestamp: '13:15' },
+      { id: 'm8', type: 'system', content: 'Transferido para Saymon Azevedo • 13:17', timestamp: '13:17' },
+    ],
+  },
+
+  // ── 17 Isabela Freitas ──────────────────────────────────────────────────
+  {
+    id: 'c17', customer: 'Isabela Freitas', phone: '(85) 95500-3322',
+    lastMessage: 'Pagamento feito! 🎉', timestamp: '6h', unread: 0,
+    status: 'Aberta', stage: 'Pagamento Confirmado',
+    products: ['Tinta Epóxi 3,6L', 'Selador Acrílico 18L'],
+    quoteTotal: 699.70, since: '17/04/2026',
+    messages: [
+      { id: 'm1', type: 'customer', content: 'Boa tarde! Quero pintar cozinha e banheiro com tinta resistente a umidade', timestamp: '08:00' },
+      { id: 'm2', type: 'ai', content: 'Boa tarde, Isabela! 🍽️ Para cozinha e banheiro o Epóxi é perfeito — resistente a umidade, vapor e produto de limpeza. Qual a metragem?', timestamp: '08:00', agentName: 'Maxine' },
+      { id: 'm3', type: 'customer', content: 'Cozinha 10m² e banheiro 5m², paredes', timestamp: '08:02' },
+      { id: 'm4', type: 'ai', content: 'Para 15m² com 2 demãos: 2 latas de Epóxi 3,6L (R$ 289,90 cada) + 1 Selador Acrílico (R$ 119,90) para preparar a superfície.\n\n💰 *R$ 699,70*\n\nEntrega ou retirada?', timestamp: '08:03', agentName: 'Maxine' },
+      { id: 'm5', type: 'customer', content: 'Entrega em Fortaleza. Av. Beira Mar, 4200, Meireles, Fortaleza CE, CEP 60165-121', timestamp: '08:06' },
+      { id: 'm6', type: 'ai', content: '📍 Meireles, Fortaleza! Frete: R$ 80,00, prazo 3 a 4 dias úteis.\n\n📋 *Resumo:*\n• 2x Epóxi 3,6L — R$ 579,80\n• 1x Selador Acrílico 18L — R$ 119,90\n• Frete — R$ 80,00\n\n💰 *Total: R$ 779,70*\n\nPIX: oficina@tintas.com.br\nFavorecido: Oficina das Tintas LTDA', timestamp: '08:08', agentName: 'Maxine' },
+      { id: 'm7', type: 'customer', content: 'Pagando no Santander agora!', timestamp: '08:18' },
+      { id: 'm8', type: 'image', content: 'Comprovante de pagamento PIX', timestamp: '08:19', bank: 'Santander', imageAmount: 'R$ 779,70' },
+      { id: 'm9', type: 'customer', content: 'Pagamento feito! 🎉', timestamp: '08:19' },
+      { id: 'm10', type: 'system', content: 'Pagamento confirmado • 08:21', timestamp: '08:21' },
+      { id: 'm11', type: 'agent', content: 'Isabela, recebemos! ✅ Pedido confirmado. Entrega em 3 a 4 dias úteis. Qualquer dúvida pode chamar!', timestamp: '08:23', agentName: 'Amanda' },
+    ],
+  },
+];
+
+export const metricsData = {
+  dailyContacts: [
+    { date: '04/04', total: 18, converted: 6 },
+    { date: '05/04', total: 22, converted: 8 },
+    { date: '06/04', total: 15, converted: 5 },
+    { date: '07/04', total: 28, converted: 11 },
+    { date: '08/04', total: 31, converted: 13 },
+    { date: '09/04', total: 19, converted: 7 },
+    { date: '10/04', total: 24, converted: 9 },
+    { date: '11/04', total: 29, converted: 12 },
+    { date: '12/04', total: 33, converted: 14 },
+    { date: '13/04', total: 21, converted: 8 },
+    { date: '14/04', total: 26, converted: 10 },
+    { date: '15/04', total: 35, converted: 15 },
+    { date: '16/04', total: 30, converted: 12 },
+    { date: '17/04', total: 24, converted: 9 },
+  ],
+  funnel: [
+    { stage: 'Interesse', count: 48, pct: null },
+    { stage: 'Orç. Enviado', count: 31, pct: 64 },
+    { stage: 'Analisando', count: 22, pct: 71 },
+    { stage: 'Ag. Pagamento', count: 18, pct: 82 },
+    { stage: 'Pag. Confirmado', count: 14, pct: 78 },
+    { stage: 'Em Separação', count: 13, pct: 93 },
+    { stage: 'Entregue', count: 12, pct: 92 },
+  ],
+  topProducts: [
+    { name: 'Suvinil Fosco 18L', count: 38 },
+    { name: 'Coral Premium 18L', count: 31 },
+    { name: 'Massa Corrida PVA', count: 27 },
+    { name: 'Textura Grafiato', count: 19 },
+    { name: 'Verniz Copal', count: 14 },
+    { name: 'Selador Acrílico', count: 11 },
+  ],
+  stageTime: [
+    { stage: 'Interesse', hours: 2 },
+    { stage: 'Orç. Enviado', hours: 18 },
+    { stage: 'Analisando', hours: 36 },
+    { stage: 'Ag. Pagamento', hours: 48 },
+    { stage: 'Pag. Confirmado', hours: 6 },
+    { stage: 'Em Separação', hours: 12 },
+  ],
+  recentInteractions: [
+    { customer: 'Carlos Mendonça',  product: 'Suvinil Acetinado 18L',  value: 436.60,  stage: 'Pag. Confirmado', agent: 'Saymon', date: '17/04/2026' },
+    { customer: 'Amanda Silva',     product: 'Coral Premium 18L',      value: 451.80,  stage: 'Entregue',       agent: 'Amanda', date: '17/04/2026' },
+    { customer: 'Lucyana Gadelha',  product: 'Textura Grafiato',       value: 584.50,  stage: 'Analisando',     agent: 'Thawan', date: '17/04/2026' },
+    { customer: 'Roberto Ferreira', product: 'Tinta Epóxi 3,6L',       value: 764.70,  stage: 'Orç. Enviado',  agent: 'Saymon', date: '16/04/2026' },
+    { customer: 'Patrícia Nunes',   product: 'Impermeabilizante 18L',  value: 364.80,  stage: 'Em Separação',  agent: 'Amanda', date: '16/04/2026' },
+    { customer: 'Marcos Oliveira',  product: 'Coral Premium 18L',      value: 1134.40, stage: 'Ag. Pagamento', agent: 'Thawan', date: '16/04/2026' },
+    { customer: 'Fernanda Costa',   product: 'Suvinil Fosco 18L',      value: 570.60,  stage: 'Entregue',      agent: 'Saymon', date: '15/04/2026' },
+    { customer: 'Diego Almeida',    product: 'Textura Grafiato',       value: 499.70,  stage: 'Interesse',     agent: 'Amanda', date: '17/04/2026' },
+    { customer: 'Camila Souza',     product: 'Coral Premium 18L',      value: 739.60,  stage: 'Pag. Confirmado', agent: 'Saymon', date: '17/04/2026' },
+    { customer: 'Isabela Freitas',  product: 'Tinta Epóxi 3,6L',       value: 779.70,  stage: 'Pag. Confirmado', agent: 'Amanda', date: '17/04/2026' },
+  ],
+};
+
+export const recentActivity = [
+  { id: 1, icon: '💬', text: 'Nova conversa iniciada com Leonardo Castro', time: '1 min atrás' },
+  { id: 2, icon: '✅', text: 'Pagamento confirmado — Isabela Freitas — R$ 779,70', time: '6h atrás' },
+  { id: 3, icon: '📦', text: 'Pedido em separação — Patrícia Nunes', time: '3h atrás' },
+  { id: 4, icon: '🔄', text: 'Conversa transferida — Lucyana Gadelha → Thawan Silva', time: '1h atrás' },
+  { id: 5, icon: '🚚', text: 'Entrega confirmada — Fernanda Costa — Curitiba', time: '1 dia atrás' },
+];
